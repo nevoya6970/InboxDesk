@@ -1,0 +1,52 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - db-data:/app/data
+      - ./certs:/app/certs:ro
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:////app/data/inboxdesk.db}
+      - AUTH_SECRET=${AUTH_SECRET:-}
+      - AUTH_TOKEN_DAYS=${AUTH_TOKEN_DAYS:-30}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - TECH_USERNAME=${TECH_USERNAME:-tehnician}
+      - TECH_PASSWORD=${TECH_PASSWORD:-}
+      - IT_STAFF=${IT_STAFF:-}
+      - IGNORED_SENDERS=${IGNORED_SENDERS:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - MS_TENANT_ID=${MS_TENANT_ID:-}
+      - MS_CLIENT_ID=${MS_CLIENT_ID:-}
+      - MS_CLIENT_SECRET=${MS_CLIENT_SECRET:-}
+      - MS_KEY_PATH=${MS_KEY_PATH:-/app/certs/graph.key}
+      - MS_CERT_PATH=${MS_CERT_PATH:-/app/certs/graph.crt}
+      - MS_CERT_THUMBPRINT=${MS_CERT_THUMBPRINT:-}
+      - MAILBOX_USER=${MAILBOX_USER:-}
+      - MAILBOX_FOLDER=${MAILBOX_FOLDER:-inbox}
+      - MAIL_POLL_MINUTES=${MAIL_POLL_MINUTES:-5}
+      - MAIL_INITIAL_DAYS=${MAIL_INITIAL_DAYS:-365}
+      - MAIL_TIMEZONE=${MAIL_TIMEZONE:-Europe/Bucharest}
+      - TZ=Europe/Bucharest
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+      - PORT=3002
+      - HOSTNAME=0.0.0.0
+      - TZ=Europe/Bucharest
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  db-data:

@@ -1,0 +1,46 @@
+# Secrets - never commit
+.env
+.env.*
+!.env.example
+certs/
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Data (SQLite database, imported e-mails)
+*.db
+*.db-journal
+backend/data/
+*.eml
+*.msg
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Local bundles and build artefacts
+*.zip
+*.tar.gz
+node_dist/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
