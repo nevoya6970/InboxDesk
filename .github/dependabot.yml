@@ -1,11 +1,19 @@
 version: 2
 updates:
+  # Major version jumps usually need code changes, so they are done by hand.
+  # Dependabot still proposes minor and patch updates.
   - package-ecosystem: pip
     directory: /backend
     schedule: { interval: monthly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: npm
     directory: /frontend
     schedule: { interval: monthly }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
